@@ -1,8 +1,3 @@
-StyleManual 
-
-Style Manual[](#Style-Manual)
-==============================
-
 In order to have easily readable and professional-looking code in Kactus2, the coding style should be the same regardless of the programmer. This manual defines the coding style and practices used in developing Kactus2 to ensure unified outfit and style for all source code files.
 
 1\. General[](#1-General)
