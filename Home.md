@@ -9,6 +9,7 @@ Information about Kactus2 plugins can be found in the Kactus2 plugin template [r
 Wiki contents:
 * [Windows build instructions](https://github.com/kactus2/kactus2dev/wiki/Building-Kactus2-from-source#building-on-windows)
 * [Linux build instructions](https://github.com/kactus2/kactus2dev/wiki/Building-Kactus2-from-source#linux-build-install-and-run)
+* [Contributing](https://github.com/kactus2/kactus2dev/wiki/Contributing)
 * [Educational resources](https://github.com/kactus2/kactus2dev/wiki/Educational-resources)
     * [Introduction to IP-XACT and Kactus2](https://github.com/kactus2/kactus2dev/wiki/Introduction-to-IP%E2%80%90XACT-and-Kactus2)
     * [Kactus2 Youtube tutorials](https://www.youtube.com/@Kactus2Tutorial)
