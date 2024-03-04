@@ -271,3 +271,7 @@ and libKactus2.so was created in /usr/lib, /usr/lib64 or your local install dire
 `make install` copies the .so file in the target install directory. Also make sure the
 library can be found run-time. See the end of section 2 for details on library path
 loading.
+
+### Building on distros with no Qt6 packages
+
+On distros such as Centos7 with no Qt6 packages available, Kactus2 can be built inside a docker container. More information in [here](https://github.com/kactus2/kactus2dev/issues/96).
