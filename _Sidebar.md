@@ -2,6 +2,8 @@
 * [Build instructions](https://github.com/kactus2/kactus2dev/wiki/Building-Kactus2-from-source)
     * [Windows build](https://github.com/kactus2/kactus2dev/wiki/Building-Kactus2-from-source#building-on-windows)
     * [Linux build](https://github.com/kactus2/kactus2dev/wiki/Building-Kactus2-from-source#linux-build-install-and-run)
+* [Contributing](https://github.com/kactus2/kactus2dev/wiki/Contributing)
+    * [Style manual](https://github.com/kactus2/kactus2dev/wiki/Style-manual)
 * [Educational resources](https://github.com/kactus2/kactus2dev/wiki/Educational-resources)
     * [Introduction to IP-XACT and Kactus2](https://github.com/kactus2/kactus2dev/wiki/Introduction-to-IP%E2%80%90XACT-and-Kactus2)
     * [Kactus2 Youtube tutorials](https://www.youtube.com/@Kactus2Tutorial)
