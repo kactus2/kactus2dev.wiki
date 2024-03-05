@@ -405,7 +405,7 @@ Using **nullptr** avoids implicit conversions from 0 which is an integer.
     }
 ```  
 
-### 6.3. Iterating through directory structure with QDir may be extremely slow if not done correctly. See the following example on how to avoid this.  
+### 6.2. Iterating through directory structure with QDir may be extremely slow if not done correctly. See the following example on how to avoid this.  
 
 ```c++
     // This function constructs QFileInfo on every iteration of the foreach loop.
