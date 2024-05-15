@@ -4,7 +4,7 @@
 
 * Visual Studio 2022
 * SWIG, tested on version 4.0.1
-* Python version 3.8.x or greater
+* Python version 3.8.x or greater, tested on 3.10.6
 * Qt6 (tested on version 6.2.4, but newer versions should also work)
 * Qt VS Tools for Visual Studio (tested on version 2.10.1.2)
 
@@ -17,9 +17,9 @@ Install Python for windows and make sure to check the following advanced options
 
 Set the environment variable PYTHON_DIR to the installation directory containing the Python executable.  
 
-To install Qt, download and run the online installer from https://www.qt.io/download. After Qt is installed, set the QTDIR environment variable to point to the Qt include directory, e.g. `C:\Qt\6.2.4\msvc2019_64\include`. Also make sure that the Qt binaries are added to PATH, e.g. `C:\Qt\6.2.4\msvc2019_64\bin`.  
+To install Qt, download and run the online installer from https://www.qt.io/download. After Qt is installed, **set the QTDIR environment variable to point to the Qt include directory**, e.g. `C:\Qt\6.2.4\msvc2019_64\include`. Also, **make sure that the Qt binaries are added to PATH**, e.g. `C:\Qt\6.2.4\msvc2019_64\bin`.  
 
-Install Qt VS Tools using the Visual Studio extension marketplace. The recommended version is the legacy version 2.10.1.2, because newer versions removed exporting .pro/.pri files. Newer versions should work fine otherwise.  
+Install Qt VS Tools using the Visual Studio extension marketplace. The recommended version is the legacy version 2.10.1.2, because newer versions removed exporting .pro/.pri files. Newer versions should work fine otherwise. **Point Qt VS Tools to the correct Qt installation directory in the extension settings**. Take note of the Qt version set in the 'Version' field, it will be needed later.
 
 ### 2. Obtaining the source code
 
@@ -29,8 +29,10 @@ You may want to clone using HTTPS. Also remember to choose the desired directory
 
 ### 3. Building and running Kactus2 with Visual Studio 2022
 
-* Open the Kactus2 root project _Kactus2.vcxproj_ located in the root of the repository. Visual Studio should load all necessary solution sub-projects automatically.
-* Build the Kactus2 project. This should also build its dependencies (IPXACTmodels and KactusAPI), but they can also be built manually beforehand.
+* Open the Kactus2 root project _Kactus2.vcxproj_ located in the root of the repository. Visual Studio should load all necessary solution sub-projects automatically
+* **Check that the Qt version in the Qt project properties of each project in the solution (Project properties -> Qt project properties -> Qt installation) matches the version set in the Qt VS Tools settings**. Kactus is built and tested on Qt 6.2.4, which is also set as the default value
+* **Check that the Python library dependency versions match the installed Python version in the properties of each project being built** (Project properties -> Linker -> Input -> Additional Dependencies), e.g. python310_d.lib and python310.lib for Python 3.10.x in debug and release modes respectively
+* Build the Kactus2 project. This should also build its dependencies (IPXACTmodels, KactusAPI and PythonAPI), but they can also be built manually beforehand
 * Run Kactus2
 
 The included plugins for Kactus2 won't be built automatically and need to be built manually. This can be done by building the corresponding project in Visual Studio. The plugins should automatically be detected in Kactus2 when built.
@@ -40,7 +42,7 @@ The included plugins for Kactus2 won't be built automatically and need to be bui
 ### 1. Install Qt6
 
 To build and run Kactus2, Qt6 must be installed on your system. If you already have Qt installed,
-you can skip to step 2. Otherwise, select installing Qt with either using a package manager
+you can skip to step 2. Otherwise, install Qt with either using a package manager
 (option a) or manually (option b):
 
 a) Install Qt6 packages using a package manager (requires admin privileges).
@@ -65,9 +67,8 @@ b) Manually download and install from https://www.qt.io/download/
 
 ### 2. Build the sources
 
-First, get the Kactus2 source files. We recommend using the release tar-package (link above)
-which has all Windows-specific files removed. Extract the files and navigate to the 
-Kactus2 root directory. 
+First, get the Kactus2 source files. We recommend using the release tar-package ([SourceForge](https://sourceforge.net/projects/kactus2))
+which has all Windows-specific files removed. Extract the files and navigate to the Kactus2 root directory. 
 
 Example:
 ```
