@@ -12,7 +12,7 @@ you are welcome to add additional details by commenting on the existing issue.
 Small changes to sources may be accepted through pull requests. Please provide clear description of the changes in the pull request.
 
 # Contributing to the Kactus2 project
-If you want to contribute to Kactus2, you should first see the guides on essentials like [plugin development](https://github.com/kactus2/plugintemplates/wiki) and [code style](https://github.com/kactus2/kactus2dev/wiki/Style-manual).
+If you want to contribute to Kactus2, you should first see the guides on essentials like [plugin development](https://github.com/kactus2/plugintemplates/wiki) and [code style](./Style-manual).
 
 Please note that contributions to Kactus2 core, the IP-XACTmodels library, and the plugins provided by Tampere University will not be 
 included in a release unless we accept them and you agree to transfer the copyrights of the changes to Tampere University.
