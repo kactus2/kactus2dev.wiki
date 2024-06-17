@@ -1,4 +1,4 @@
-<img src="/images/appicon.png">
+<img src="./images/appicon.png">
 
 # Kactus2 Wiki
 
