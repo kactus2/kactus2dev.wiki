@@ -1,6 +1,22 @@
-## Building on Windows
+- [1. Building on Windows](#1-building-on-windows)
+  * [1.1 Prerequisites](#11-prerequisites)
+  * [1.2 Obtaining the source code](#12-obtaining-the-source-code)
+  * [1.3 Building and running Kactus2 with Visual Studio 2022](#13-building-and-running-kactus2-with-visual-studio-2022)
+- [2. Linux build, install and run](#2-linux-build--install-and-run)
+  * [2.1 Install Qt6](#21-install-qt6)
+  * [2.2 Build the sources](#22-build-the-sources)
+    + [Build configuration](#build-configuration)
+    + [Build and install](#build-and-install)
+    + [Shared library setup](#shared-library-setup)
+  * [2.3 Running Kactus2](#23-running-kactus2)
+    + [2.3a Run Kactus2 GUI](#23a-run-kactus2-gui)
+    + [2.3b Run Kactus2 on command-line](#23b-run-kactus2-on-command-line)
+- [3. Troubleshooting for Python API](#3-troubleshooting-for-python-api)
+- [4. Building on distros with no Qt6 packages](#4-building-on-distros-with-no-qt6-packages)
 
-### 1. Prerequisites
+## 1. Building on Windows
+
+### 1.1 Prerequisites
 
 * Visual Studio 2022
 * SWIG, tested on version 4.0.1
@@ -21,25 +37,26 @@ To install Qt, download and run the online installer from https://www.qt.io/down
 
 Install Qt VS Tools using the Visual Studio extension marketplace. The recommended version is the legacy version 2.10.1.2, because newer versions removed exporting .pro/.pri files. Newer versions should work fine otherwise. **Point Qt VS Tools to the correct Qt installation directory in the extension settings**. Take note of the Qt version set in the 'Version' field, it will be needed later.
 
-### 2. Obtaining the source code
+### 1.2 Obtaining the source code
 
 Kactus2 source code can be cloned from the repository using `git clone https://github.com/kactus2/kactus2dev`.
 
 You may want to clone using HTTPS. Also remember to choose the desired directory on cloning. Alternatively, if you do not need to make commits, you may download the source code as a zip file.
 
-### 3. Building and running Kactus2 with Visual Studio 2022
+### 1.3 Building and running Kactus2 with Visual Studio 2022
 
 * Open the Kactus2 root project _Kactus2.vcxproj_ located in the root of the repository. Visual Studio should load all necessary solution sub-projects automatically
 * **Check that the Qt version in the Qt project properties of each project in the solution (Project properties -> Qt project properties -> Qt installation) matches the version set in the Qt VS Tools settings**. Kactus is built and tested on Qt 6.2.4, which is also set as the default value
 * **Check that the Python library dependency versions match the installed Python version in the properties of each project being built** (Project properties -> Linker -> Input -> Additional Dependencies), e.g. python310_d.lib and python310.lib for Python 3.10.x in debug and release modes respectively
 * Build the Kactus2 project. This should also build its dependencies (IPXACTmodels, KactusAPI and PythonAPI), but they can also be built manually beforehand
-* Run Kactus2
+  * If you get errors relating to the Python API, check [troubleshooting tips below](#4-troubleshooting-for-python-api)
+* Run Kactus2 in GUI mode by default, or on command line by setting the command line argument -c/--no-gui
 
 The included plugins for Kactus2 won't be built automatically and need to be built manually. This can be done by building the corresponding project in Visual Studio. The plugins should automatically be detected in Kactus2 when built.
 
-## Linux build, install and run
+## 2. Linux build, install and run
 
-### 1. Install Qt6
+### 2.1 Install Qt6
 
 To build and run Kactus2, Qt6 must be installed on your system. If you already have Qt installed,
 you can skip to step 2. Otherwise, install Qt with either using a package manager
@@ -65,7 +82,7 @@ sudo apt-get install qt6-base-dev qt6-tools-dev qt6-tools-dev-tools libqt6svg6-d
 
 b) Manually download and install from https://www.qt.io/download/
 
-### 2. Build the sources
+### 2.2 Build the sources
 
 First, get the Kactus2 source files. We recommend using the release tar-package ([SourceForge](https://sourceforge.net/projects/kactus2))
 which has all Windows-specific files removed. Extract the files and navigate to the Kactus2 root directory. 
@@ -155,7 +172,9 @@ Example for Ubuntu 22.04 LTS:
 Create the file **/etc/ld.so.conf.d/kactus2.conf** and add a single line that contains the target 
 installation path (e.g. /opt/edatools/kactus2). Run `ldconfig` to update the paths in the loader.
 
-### 3a. Run Kactus2 GUI
+### 2.3 Running Kactus2
+
+#### 2.3a Run Kactus2 GUI
 
 There are three ways to run Kactus2 depending on your system and installation setup.
 
@@ -184,7 +203,7 @@ c) In some systems, a link to the executable is created, if Kactus2 was installe
 kactus2
 ```
 
-### 3b. Run Kactus2 on command-line
+#### 2.3b Run Kactus2 on command-line
 
 Kactus2 can be run in the command-line without the GUI. Run:
 
@@ -237,7 +256,7 @@ Please note the following when using the module independent of Kactus2:
 >>> kactus2.setLibraryPaths(['/home/me/ipxact', '/home/me/ip/uart/'])
 ```
 
-### Troubleshooting for Python API:
+### 3. Troubleshooting for Python API:
 
 ```
 sh: 1: python3-config: not found
@@ -273,6 +292,6 @@ and libKactus2.so was created in /usr/lib, /usr/lib64 or your local install dire
 library can be found run-time. See the end of section 2 for details on library path
 loading.
 
-### Building on distros with no Qt6 packages
+### 4. Building on distros with no Qt6 packages
 
 On distros such as Centos7 with no Qt6 packages available, Kactus2 can be built inside a docker container. More information in [here](https://github.com/kactus2/kactus2dev/issues/96).
