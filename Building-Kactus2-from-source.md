@@ -2,7 +2,7 @@
   * [1.1 Prerequisites](#11-prerequisites)
   * [1.2 Obtaining the source code](#12-obtaining-the-source-code)
   * [1.3 Building and running Kactus2 with Visual Studio 2022](#13-building-and-running-kactus2-with-visual-studio-2022)
-- [2. Linux build, install and run](#2-linux-build--install-and-run)
+- [2. Linux build, install and run](#2-linux-build-install-and-run)
   * [2.1 Install Qt6](#21-install-qt6)
   * [2.2 Build the sources](#22-build-the-sources)
     + [Build configuration](#build-configuration)
@@ -68,6 +68,7 @@ The following packages are required (on Ubuntu 22.04 LTS):
   * qt6-base-dev
   * qt6-tools-dev
   * qt6-tools-dev-tools
+  * qt6-documentation-tools
   * libqt6svg6-dev
 
 Install other dependencies:
