@@ -78,7 +78,7 @@ Install other dependencies:
 
 Example with all dependencies:
 ```
-sudo apt-get install qt6-base-dev qt6-tools-dev qt6-tools-dev-tools libqt6svg6-dev libpython3.8-dev swig libgl-dev
+sudo apt-get install qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-documentation-tools libqt6svg6-dev libpython3.8-dev swig libgl-dev
 ```
 
 b) Manually download and install from https://www.qt.io/download/
