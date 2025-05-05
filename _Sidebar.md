@@ -5,5 +5,6 @@
 * [Contributing to Kactus2](./Contributing-to-Kactus2)
     * [Style manual](./Style-manual)
 * [Educational resources](./Educational-resources)
+    * [Kactus2 PythonAPI reference guide with examples](https://kactus2.github.io/reference-guide)
     * [Introduction to IP-XACT and Kactus2](./Introduction-to-IP%E2%80%90XACT-and-Kactus2)
     * [Kactus2 Youtube tutorials](https://www.youtube.com/@Kactus2Tutorial)
