@@ -33,7 +33,7 @@ Install Python for windows and make sure to check the following advanced options
 
 Set the environment variable PYTHON_DIR to the installation directory containing the Python executable.  
 
-To install Qt, download and run the online installer from https://www.qt.io/download. After Qt is installed, **set the QTDIR environment variable to point to the Qt include directory**, e.g. `C:\Qt\6.2.4\msvc2019_64\include`. Also, **make sure that the Qt binaries are added to PATH**, e.g. `C:\Qt\6.2.4\msvc2019_64\bin`.  
+To install Qt, download and run the online installer from https://www.qt.io/download. After Qt is installed, **make sure that the Qt binaries are added to PATH**, e.g. `C:\Qt\6.2.4\msvc2019_64\bin`.  
 
 Install Qt VS Tools using the Visual Studio extension marketplace. The recommended version is the legacy version 2.10.1.2, because newer versions removed exporting .pro/.pri files. Newer versions should work fine otherwise. **Point Qt VS Tools to the correct Qt installation directory in the extension settings**. Take note of the Qt version set in the 'Version' field, it will be needed later.
 
