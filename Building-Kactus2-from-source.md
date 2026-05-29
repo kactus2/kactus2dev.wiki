@@ -11,7 +11,7 @@
   * [2.3 Running Kactus2](#23-running-kactus2)
     + [2.3a Run Kactus2 GUI](#23a-run-kactus2-gui)
     + [2.3b Run Kactus2 on command-line](#23b-run-kactus2-on-command-line)
-- [3. Troubleshooting for Python API](#3-troubleshooting-for-python-api)
+- [3. Troubleshooting (Linux)](#3-troubleshooting-linux)
 - [4. Building on distros with no Qt6 packages](#4-building-on-distros-with-no-qt6-packages)
 
 ## 1. Building on Windows
@@ -257,14 +257,16 @@ Please note the following when using the module independent of Kactus2:
 >>> kactus2.setLibraryPaths(['/home/me/ipxact', '/home/me/ip/uart/'])
 ```
 
-### 3. Troubleshooting for Python API:
+### 3. Troubleshooting (Linux)
 
+#### 3.1 python3-config not found
 ```
 sh: 1: python3-config: not found
 ```
 **Running `./configure` gives this error when the Python 3 configuration utilities
 cannot be found.** Set the variable **PYTHON_CONFIG** in **.qmake.conf**.
 
+#### 3.2 No module named 'pythonAPI'
 ```
 Could not import Kactus2 PythonAPI.
 ModuleNotFoundError: No module named 'pythonAPI'
@@ -274,6 +276,7 @@ the directory PythonAPI is in your PYTHONPATH environment variable. For non-pers
 setup you can set PYTHONPATH at Kactus2 startup by running e.g. 
 `PYTHONPATH=~/kactus2/PythonAPI kactus2 -c`
 
+#### 3.3 No module named '_pythonAPI'
 
 ```
 ModuleNotFoundError: No module named '_pythonAPI'
@@ -283,15 +286,17 @@ compiled succesfully and libPythonAPI.so was created in the PythonAPI directory.
 SWIG requires the library name to match _pythonAPI.so, so create the link manually with 
 `ln -s -f PythonAPI/libPythonAPI.so.1.0.0 PythonAPI/_pythonAPI.so`
 
+#### 3.4 Missing files after install / Cannot open shared object file: No such file or directory
+Running `make install` or `sudo make install` copies the required shared object (.so) files to the target install directory. 
+- Make sure the library can be found run-time. See the end of section 2 for details on library path loading.
+- Sometimes, for some unknown reason, QMake refuses to generate install targets for every specified file.
+- Deleting the corresponding Makefile(s) (e.g. PythonAPI/Makefile if _pythonAPI.so wasn't installed), rerunning `configure`, `make` and `(sudo) make install` usually fixes the issue.
 
-```
-ImportError: libKactus2.so: cannot open shared object file: No such file or directory
-```
-**File libKactus2.so could not be found.** Check that Kactus2 project was compiled succesfully
-and libKactus2.so was created in /usr/lib, /usr/lib64 or your local install directory. Running
-`make install` copies the .so file in the target install directory. Also make sure the
-library can be found run-time. See the end of section 2 for details on library path
-loading.
+#### 3.5 Context help not displayed
+Sometimes help files aren't copied to the target directory when running `make install` or `sudo make install`. Deleting `Makefile` and `Makefile.Kactus2` from the repo root dir and then rerunning `configure`, `make` and `(sudo) make install` usually fixes the issue.
+
+#### 3.6 Pop-out windows cannot be moved/docked
+Systems using Wayland may face issues with the pop-out windows (e.g. console output) of Kactus2. Therefore, it is recommended to force XWayland by running Kactus2 with the `QT_QPA_PLATFORM=xcb` environment variable, e.g. `QT_QPA_PLATFORM=xcb kactus2`.
 
 ### 4. Building on distros with no Qt6 packages
 
