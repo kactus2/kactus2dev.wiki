@@ -13,6 +13,7 @@
     + [2.3b Run Kactus2 on command-line](#23b-run-kactus2-on-command-line)
 - [3. Troubleshooting (Linux)](#3-troubleshooting-linux)
 - [4. Building on distros with no Qt6 packages](#4-building-on-distros-with-no-qt6-packages)
+- [5. Other notes](#5-other-notes)
 
 ## 1. Building on Windows
 
@@ -21,7 +22,7 @@
 * Visual Studio 2022
 * SWIG, tested on version 4.0.1
 * Python version 3.8.x or greater, tested on 3.10.6
-* Qt6 (tested on version 6.2.4, but newer versions should also work)
+* Qt6, tested on version 6.6.2 (see [other notes](#5-other-notes) for more information)
 * Qt VS Tools for Visual Studio (tested on version 2.10.1.2)
 
 Install [SWIG](http://www.swig.org/download.html), and add the path to the SWIG executable in the PATH environment variable. Download the Windows version (swigwin) to include the prebuilt executable.  
@@ -59,10 +60,10 @@ The included plugins for Kactus2 won't be built automatically and need to be bui
 ### 2.1 Install Qt6
 
 To build and run Kactus2, Qt6 must be installed on your system. If you already have Qt installed,
-you can skip to step 2. Otherwise, install Qt with either using a package manager
+you can skip to step 2. We target Qt 6.6.2 (see [other notes](#5-other-notes) for more information). Otherwise, install Qt with either using a package manager
 (option a) or manually (option b):
 
-a) Install Qt6 packages using a package manager (requires admin privileges).
+#### a) Install Qt6 packages using a package manager (requires admin privileges).
 The following packages are required (on Ubuntu 22.04 LTS):
 
   * qt6-base-dev
@@ -81,7 +82,9 @@ Example with all dependencies:
 sudo apt-get install qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-documentation-tools libqt6svg6-dev libpython3.8-dev swig libgl-dev
 ```
 
-b) Manually download and install from https://www.qt.io/download/
+#### b) Manually download and install from https://www.qt.io/download/
+
+If you wish to 
 
 ### 2.2 Build the sources
 
@@ -98,7 +101,7 @@ cd ~/kactus2
 #### Build configuration 
 
 Open the file **configure** in the Kactus2 root directory and set the path to Qt6 binaries in the 
-variable **QTBIN_PATH**. 
+variable **QTBIN_PATH**. This should point to the binaries of the distro provided Qt packages or the manually installed Qt.
   
 Example: 
  ```     
@@ -301,3 +304,7 @@ Systems using Wayland may face issues with the pop-out windows (e.g. console out
 ### 4. Building on distros with no Qt6 packages
 
 On distros such as Centos7 with no Qt6 packages available, Kactus2 can be built inside a docker container. More information in [here](https://github.com/kactus2/kactus2dev/issues/96).
+
+### 5. Other notes
+
+While we target Qt 6.6.2, anything from 6.2.4 and onward should work fine. The only glaring exception is dark mode support, which requires at least Qt 6.5.
