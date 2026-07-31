@@ -64,22 +64,20 @@ you can skip to step 2. We target Qt 6.6.2 (see [other notes](#5-other-notes) fo
 (option a) or manually (option b):
 
 #### a) Install Qt6 packages using a package manager (requires admin privileges).
-The following packages are required (on Ubuntu 22.04 LTS):
+The following packages are required (on Ubuntu 24.04 LTS, exact packages may differ on other distros):
 
   * qt6-base-dev
   * qt6-tools-dev
   * qt6-tools-dev-tools
   * qt6-documentation-tools
   * libqt6svg6-dev
-
-Install other dependencies:
-  * libpython3.8-dev or newer
+  * python3-dev
   * swig, version 3.0.12 or newer
   * libgl-dev
 
 Example with all dependencies:
 ```
-sudo apt-get install qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-documentation-tools libqt6svg6-dev libpython3.8-dev swig libgl-dev
+sudo apt install qt6-base-dev qt6-tools-dev qt6-tools-dev-tools qt6-documentation-tools libqt6svg6-dev python3-dev swig libgl-dev
 ```
 
 #### b) Manually download and install from https://www.qt.io/download/
@@ -116,9 +114,9 @@ you may have to change **lib_path** from /usr/lib to /usr/lib64.
 Next, check that the **PYTHON_CONFIG** variable has been set correctly and matches the installed
 Python version.
 
-Example for Python version 3.10:
+Example for Ubuntu 24.04 with latest Python version:
 ```
-PYTHON_CONFIG=python3.10-config
+PYTHON_CONFIG=python3-config
 ```
 
 Now run the following command to apply the configuration:
@@ -172,9 +170,8 @@ Run `sudo make install`, if the current user has no write permissions to the tar
 Finally, make sure the shared libraries can be found by the program loader. If the installation
 is shared between multiple users, consider listing the libraries in /etc/ld.so.conf. 
 
-Example for Ubuntu 22.04 LTS:
-Create the file **/etc/ld.so.conf.d/kactus2.conf** and add a single line that contains the target 
-installation path (e.g. /opt/edatools/kactus2). Run `ldconfig` to update the paths in the loader.
+Create the file **/etc/ld.so.conf.d/kactus2.conf** and add a single line that contains the path where the Kactus2 libraries are installed.
+For local installations, the library path is the same as the install location (`LOCAL_INSTALL_DIR` in **.qmake.conf**). For system-wide installations: **/usr/lib** for 32-bit systems or **/usr/lib64** for 64-bit systems. Run `ldconfig` to update the paths in the loader after creating **kactus2.conf**.
 
 ### 2.3 Running Kactus2
 
