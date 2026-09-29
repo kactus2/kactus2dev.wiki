@@ -214,8 +214,15 @@ kactus2 -c
 
 This will start an interactive Python® interpreter for executing series of commands. 
 
+Alternatively, to run a ready-made python script, you can run:
+
+```
+kactus2 -i <script path>
+```
+
 Kactus2 supports the following command-line options:
 * `-c, --no-gui`: Run in command-line mode without the GUI.
+* `-i, --input-script`: Run script given as argument in non-interactive CLI mode, then exit.
 * `-h, --help`: Show the application usage help and exit.
 * `-v, --version`: Show the application version and exit.
 
